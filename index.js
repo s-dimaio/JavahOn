@@ -44,10 +44,13 @@ const constants = require('./lib/config/constants');
 const crypto = require('./lib/utils/crypto');
 const { 
   HonAuthenticationError,
+  HonPasswordExpiredError,
   HonNoAuthenticationNeeded,
   NoSessionException,
   NoAuthenticationException,
-  ApiError
+  ApiError,
+  formatError,
+  isNetworkError
 } = require('./lib/utils/exceptions');
 
 // Main exports
@@ -94,12 +97,15 @@ module.exports = {
     constants,
     crypto,
     
-    // Exception classes (individual exports)
+    // Exception classes & error utilities
     HonAuthenticationError,
+    HonPasswordExpiredError,
     HonNoAuthenticationNeeded,
     NoSessionException,
     NoAuthenticationException,
     ApiError,
+    formatError,
+    isNetworkError,
     
     // Legacy compatibility
     Authenticator,

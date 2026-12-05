@@ -14,6 +14,9 @@ if errorlevel 1 set FAILED=1
 node test/test_debug.js
 if errorlevel 1 set FAILED=1
 
+node test/test_mqtt_resilience.js
+if errorlevel 1 set FAILED=1
+
 if %FAILED%==0 (
     echo.
     echo ========================================
